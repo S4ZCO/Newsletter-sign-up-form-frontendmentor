@@ -1,0 +1,189 @@
+:root {
+  --clr-title: hsl(234, 29%, 20%);
+  --clr-text: hsl(235, 18%, 26%);
+  --clr-text-form: hsl(0, 0%, 58%);
+  --clr-form-button-text: hsl(0, 0%, 100%);
+  --clr-form-border: hsl(0, 0%, 58%);
+  --clr-form-border-focus: hsl(234, 29%, 20%);
+  --clr-form-border-error: hsl(4, 100%, 67%);
+  --clr-button-heading-success: hsl(235, 18%, 26%);
+  --clr-button-text-success: hsl(0, 0%, 100%);
+  --clr-text-error: hsl(4, 100%, 67%);
+
+  --bg-form-error: hsla(4, 100%, 67%, 0.7);
+  --bg-form-button: hsl(234, 29%, 20%);
+
+  --fs-heading: 2rem;
+}
+
+@font-face {
+  font-family: "Roboto";
+  src:
+    local("Roboto"),
+    url("../assets/fonts/Roboto-Regular.ttf") format("ttf");
+  font-weight: 400;
+  font-display: swap;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Roboto";
+  src:
+    local("Roboto Bold"),
+    url("../assets/fonts/Roboto-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+body {
+  display: grid;
+  place-items: center;
+  font-family: "Roboto", sans-serif;
+}
+
+.sign-up__content {
+  padding: 1.5rem;
+}
+
+.sign-up__heading {
+  margin-block-end: 0.8rem;
+  font-size: var(--fs-heading);
+  font-weight: 700;
+}
+
+.sign-up__text {
+  margin-block-end: 1rem;
+}
+
+.sign-up__benefits-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  margin-block-end: 1.5rem;
+}
+
+.sign-up__benefits-list li {
+  display: flex;
+  align-items: start;
+  gap: 1rem;
+  list-style-type: none;
+}
+
+#sign-up__form {
+  display: flex;
+  flex-direction: column;
+
+  label {
+    margin-block-end: 0.5rem;
+    font-size: 0.8rem;
+    font-weight: 700;
+  }
+}
+
+.sign-up__form-labels {
+  display: flex;
+  justify-content: space-between;
+}
+
+#email__input {
+  margin-block-end: 1rem;
+  padding-block: 0.8rem;
+  padding-inline: 1.5rem;
+  border: 1px solid var(--clr-form-border);
+  border-radius: 7px;
+
+  &:hover,
+  &:focus {
+    color: var(--clr-form-border-focus);
+    outline: none;
+    border: 1px solid var(--clr-form-border-focus);
+
+    &::placeholder {
+      color: inherit;
+    }
+  }
+}
+
+#email__error-message,
+#email__input--error {
+  color: var(--clr-text-error);
+}
+
+#email__input--error {
+  background-color: var(--bg-form-error);
+  border: 1px solid var(--clr-form-border-error);
+}
+
+#sign-up__submit-button,
+.sign-up__success-button {
+  position: relative;
+  padding-block: 1rem;
+  padding-inline: 1.5rem;
+  background-color: var(--bg-form-button);
+  color: var(--clr-form-button-text);
+  font-weight: 700;
+  border: none;
+  border-radius: 7px;
+  z-index: 0;
+
+  &:hover {
+    background: linear-gradient(
+      to right,
+      hsl(346, 100%, 63%),
+      hsl(9, 100%, 58%)
+    );
+  }
+}
+
+#sign-up__submit-button:hover:before,
+.sign-up__success-button:hover:before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -8px;
+  height: 16px;
+  border-radius: inherit;
+  background: linear-gradient(to right, hsl(346, 100%, 63%), hsl(9, 100%, 58%));
+  filter: blur(12px);
+  opacity: 0.5;
+  z-index: -1;
+}
+
+.sign-up__success {
+  display: flex;
+  flex-direction: column;
+  padding-block-start: 30%;
+  padding-inline: 1rem;
+  padding-block-end: 2rem;
+  height: 100dvh;
+  color: var(--clr-button-heading-success);
+
+  img {
+    align-self: flex-start;
+    margin-block-end: 2.2rem;
+  }
+}
+
+.sign-up__success-heading {
+  margin-block-end: 2rem;
+  font-size: 2.5rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.sign-up__success-text {
+  margin-block-end: auto;
+  strong {
+    font-weight: 700;
+  }
+}
+
+.hidden {
+  display: none;
+}
+
+.is_visible {
+  display: block;
+}
