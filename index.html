@@ -11,9 +11,14 @@
       href="./assets/images/favicon-32x32.png"
     />
 
+    <link rel="stylesheet" href="css/reset.css" />
+    <link rel="stylesheet" href="css/styles.css" />
+
     <title>
       Frontend Mentor | Newsletter sign-up form with success message
     </title>
+
+    <script src="js/script.js" defer></script>
   </head>
   <body>
     <!-- Sign-up form start -->
@@ -25,43 +30,53 @@
           aria-hidden="true"
         />
       </div>
-      <h2>Stay updated!</h2>
-      <p>Join 60,000+ product managers receiving monthly updates on:</p>
-      <ul>
-        <li>
-          <img src="assets/images/icon-list.svg" alt="" aria-hidden="true" />
-          <p>Product discovery and building what matters</p>
-        </li>
-        <li>
-          <img src="assets/images/icon-list.svg" alt="" aria-hidden="true" />
-          <p>Measuring to ensure updates are a success</p>
-        </li>
-        <li>
-          <img src="assets/images/icon-list.svg" alt="" aria-hidden="true" />
-          <p>And much more!</p>
-        </li>
-      </ul>
-
-      <form action="#" method="POST">
-        <label for="email__input">Email address</label>
-        <span id="email__error-message"></span>
-        <input
-          type="email"
-          name=""
-          id="email__input"
-          placeholder="email@company.com"
-          required
-        />
-        <button type="submit">Subscribe to monthly newsletter</button>
-      </form>
-      <div class="sign-up__success">
-        <h2>Thanks for subscribing!</h2>
-        <p>
-          A confirmation email has been sent to ash@loremcompany.com. Please
-          open it and click the button inside to confirm your subscription.
+      <div class="sign-up__content">
+        <h2 class="sign-up__heading">Stay updated!</h2>
+        <p class="sign-up__text">
+          Join 60,000+ product managers receiving monthly updates on:
         </p>
-        <button>Dismiss message</button>
+        <ul class="sign-up__benefits-list">
+          <li>
+            <img src="assets/images/icon-list.svg" alt="" aria-hidden="true" />
+            <p>Product discovery and building what matters</p>
+          </li>
+          <li>
+            <img src="assets/images/icon-list.svg" alt="" aria-hidden="true" />
+            <p>Measuring to ensure updates are a success</p>
+          </li>
+          <li>
+            <img src="assets/images/icon-list.svg" alt="" aria-hidden="true" />
+            <p>And much more!</p>
+          </li>
+        </ul>
+
+        <form action="#" method="POST" id="sign-up__form">
+          <div class="sign-up__form-labels">
+            <label for="email__input">Email address</label>
+            <span id="email__error-message"></span>
+          </div>
+          <input
+            type="email"
+            name=""
+            id="email__input"
+            placeholder="email@company.com"
+            required
+          />
+          <button id="sign-up__submit-button" type="submit">
+            Subscribe to monthly newsletter
+          </button>
+        </form>
       </div>
     </article>
+    <div class="sign-up__success hidden">
+      <img src="assets/images/icon-success.svg" alt="" aria-hidden="true" />
+      <h2 class="sign-up__success-heading">Thanks for subscribing!</h2>
+      <p class="sign-up__success-text">
+        A confirmation email has been sent to
+        <strong>ash@loremcompany.com</strong>. Please open it and click the
+        button inside to confirm your subscription.
+      </p>
+      <button class="sign-up__success-button">Dismiss message</button>
+    </div>
   </body>
 </html>
