@@ -24,11 +24,21 @@
     <!-- Sign-up form start -->
     <article class="sign-up-component">
       <div class="sign-up__image-container">
-        <img
-          src="assets/images/illustration-sign-up-mobile.svg"
-          role="img"
-          aria-hidden="true"
-        />
+        <picture>
+          <source
+            media="(min-width:1024px)"
+            srcset="assets/images/illustration-sign-up-desktop.svg"
+          />
+          <source
+            media="(min-width:369px)"
+            srcset="assets/images/illustration-sign-up-tablet.svg"
+          />
+          <img
+            src="assets/images/illustration-sign-up-mobile.svg"
+            role="img"
+            aria-hidden="true"
+          />
+        </picture>
       </div>
       <div class="sign-up__content">
         <h2 class="sign-up__heading">Stay updated!</h2>
@@ -50,7 +60,7 @@
           </li>
         </ul>
 
-        <form action="#" method="POST" id="sign-up__form">
+        <form action="#" method="POST" id="sign-up__form" novalidate>
           <div class="sign-up__form-labels">
             <label for="email__input">Email address</label>
             <span id="email__error-message"></span>
