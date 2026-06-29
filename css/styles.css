@@ -1,6 +1,6 @@
 :root {
   --clr-title: hsl(234, 29%, 20%);
-  --clr-text: hsl(235, 18%, 26%);
+  --clr-text: hsl(234, 29%, 20%);
   --clr-text-form: hsl(0, 0%, 58%);
   --clr-form-button-text: hsl(0, 0%, 100%);
   --clr-form-border: hsl(0, 0%, 58%);
@@ -10,9 +10,10 @@
   --clr-button-text-success: hsl(0, 0%, 100%);
   --clr-text-error: hsl(4, 100%, 67%);
 
-  --bg-form-error: hsla(4, 100%, 67%, 0.7);
+  --bg-form-error: hsla(4, 100%, 67%, 0.175);
   --bg-form-button: hsl(234, 29%, 20%);
-
+  --bg-body-desktop: hsl(235, 18%, 26%);
+  --bg-sign-up-component: hsl(0, 0%, 100%);
   --fs-heading: 2rem;
 }
 
@@ -40,6 +41,12 @@ body {
   display: grid;
   place-items: center;
   font-family: "Roboto", sans-serif;
+}
+
+.sign-up-component {
+  max-width: 560px;
+  background-color: var(--bg-sign-up-component);
+  color: var(--clr-title);
 }
 
 .sign-up__content {
@@ -90,6 +97,7 @@ body {
   margin-block-end: 1rem;
   padding-block: 0.8rem;
   padding-inline: 1.5rem;
+  border: none;
   border: 1px solid var(--clr-form-border);
   border-radius: 7px;
 
@@ -106,13 +114,20 @@ body {
 }
 
 #email__error-message,
-#email__input--error {
+.email__input--error::placeholder {
   color: var(--clr-text-error);
 }
 
-#email__input--error {
+.email__input--error {
   background-color: var(--bg-form-error);
-  border: 1px solid var(--clr-form-border-error);
+  border-color: var(--clr-form-border-error) !important;
+
+  &:hover,
+  &:focus {
+    color: var(--clr-text-error);
+    outline: none;
+    border: 1px solid var(--clr-form-border-error);
+  }
 }
 
 #sign-up__submit-button,
@@ -125,6 +140,7 @@ body {
   font-weight: 700;
   border: none;
   border-radius: 7px;
+  cursor: pointer;
   z-index: 0;
 
   &:hover {
@@ -158,6 +174,7 @@ body {
   padding-inline: 1rem;
   padding-block-end: 2rem;
   height: 100dvh;
+  background-color: var(--bg-sign-up-component);
   color: var(--clr-button-heading-success);
 
   img {
@@ -180,10 +197,52 @@ body {
   }
 }
 
-.hidden {
-  display: none;
+/* MEDIA QUERIES */
+@media (width >= 1024px) {
+  body {
+    background-color: var(--bg-body-desktop);
+  }
+
+  .sign-up-component {
+    display: flex;
+    flex-direction: row-reverse;
+    gap: 2rem;
+    padding: 1.5rem;
+    max-width: 100%;
+    border-radius: 2rem;
+  }
+
+  .sign-up__content {
+    padding-block-start: 4rem;
+    max-width: 420px;
+  }
+
+  .sign-up__heading {
+    font-size: 3.5rem;
+  }
+
+  .sign-up__benefits-list {
+    margin-block-end: 2rem;
+  }
+
+  .sign-up__success {
+    padding: 3rem;
+    max-width: 480px;
+    height: auto;
+    border-radius: 2rem;
+  }
+
+  .sign-up__success-heading {
+    font-size: 3.5rem;
+  }
+
+  .sign-up__success-text {
+    margin-block-end: 2rem;
+  }
 }
 
-.is_visible {
-  display: block;
+/* Utility classes */
+
+.hidden {
+  display: none !important;
 }
